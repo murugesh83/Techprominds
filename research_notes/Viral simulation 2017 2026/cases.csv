@@ -1,0 +1,72 @@
+name,kind,repeat,instant,charges,nosubsidy,notadjacent,lowtrust,stored,organizer,nohardware,outcome
+Zoom,app,1,1,1,1,1,1,0,1,1,1
+Canva,app,1,1,1,1,1,1,1,1,1,1
+Figma,app,1,1,1,1,1,1,1,1,1,1
+Notion,app,1,0,1,1,1,1,1,1,1,1
+Stripe,app,1,1,1,1,1,1,1,0,1,1
+TikTok,app,1,1,0,1,1,1,1,0,1,1
+Duolingo,app,1,1,1,1,1,1,1,0,1,1
+Nubank,app,1,1,1,1,1,1,1,0,1,1
+Wise,app,1,1,1,1,1,1,1,0,1,1
+Robinhood,app,1,1,0,1,1,0,1,0,1,1
+Discord,app,1,1,0,1,1,0,1,1,1,1
+Strava,app,1,1,1,1,1,1,1,1,1,1
+ChatGPT,ai,1,1,1,1,1,1,1,0,1,1
+Cursor,ai,1,1,1,1,1,1,1,0,1,1
+Claude Code,ai,1,1,1,1,1,1,1,0,1,1
+Lovable,ai,0,1,1,1,1,1,1,0,1,1
+Granola,ai,1,1,1,1,1,1,1,1,1,1
+Wispr Flow,ai,1,1,1,1,0,1,1,0,1,1
+Gamma,ai,0,1,1,1,1,1,0,1,1,1
+Cal AI,ai,1,1,1,1,0,1,1,0,1,1
+Locket,app,1,1,1,1,0,1,1,1,1,1
+Perplexity,ai,1,1,1,1,0,1,0,0,1,1
+Midjourney,ai,0,1,1,1,1,1,0,1,1,1
+ElevenLabs,ai,0,1,1,1,1,0,0,0,1,1
+Harvey,ai,1,0,1,1,1,1,1,0,1,1
+Abridge,ai,1,1,1,1,1,1,1,0,1,1
+Sierra,ai,1,0,1,1,1,1,1,0,1,1
+Fyxer,ai,1,1,1,1,0,1,1,0,1,1
+Speak,ai,1,1,1,1,0,1,1,0,1,1
+Suno,ai,0,1,1,1,1,0,0,0,1,1
+Manus,ai,0,1,1,1,0,1,0,0,1,1
+Balltime,ai,1,1,1,1,1,0,1,1,1,1
+GameChanger,app,1,1,1,1,1,0,1,1,1,1
+Quibi,app,0,1,1,0,0,1,0,0,1,0
+Clubhouse,app,0,1,0,1,0,1,0,1,1,0
+MoviePass,app,1,1,1,0,1,1,0,0,1,0
+Juicero,hardware,1,0,1,1,1,1,0,0,0,0
+Bird,app,1,1,1,0,1,0,0,0,0,0
+Fast,app,0,1,0,0,0,1,0,0,1,0
+WeWork,physical,1,0,1,0,1,1,0,1,0,0
+FTX,app,1,1,1,0,1,0,1,0,1,0
+Peloton,hardware,1,0,1,1,1,1,1,1,0,0
+Humane,hardware,0,0,1,1,0,0,0,0,0,0
+Rabbit,hardware,0,0,1,1,0,1,0,0,0,0
+Inflection Pi,ai,0,1,0,0,0,1,0,0,1,0
+Character.AI,ai,1,1,0,0,1,0,1,0,1,0
+Jasper,ai,0,1,1,1,0,1,1,0,1,0
+Tome,ai,0,1,0,1,0,1,0,1,1,0
+Stability AI,ai,0,1,0,0,0,1,0,0,1,0
+Builder.ai,ai,0,0,1,1,1,0,0,0,1,0
+Artifact,app,1,1,0,1,0,1,0,0,1,0
+Sora app,ai,0,1,0,1,0,1,0,0,1,0
+Tea,app,0,1,1,1,1,0,0,1,1,0
+Friend pendant,hardware,0,0,1,1,1,0,0,0,0,0
+Huxe,ai,1,1,0,1,0,1,0,0,1,0
+Yupp,ai,0,1,0,0,0,1,0,0,1,0
+Cluely,ai,0,1,1,1,0,0,0,0,1,0
+Neon,app,0,1,0,0,1,0,0,0,1,0
+Getir/Gorillas,app,1,1,1,0,1,1,0,0,0,0
+Blue Apron,app,1,0,1,0,1,1,0,0,1,0
+Google Stadia,app,0,1,1,1,0,1,0,0,0,0
+Byju's,app,1,0,1,0,1,0,0,0,1,0
+Hopin,app,0,1,1,0,0,1,0,1,1,0
+Convoy,app,1,0,1,0,1,1,0,0,1,0
+Bench,app,1,0,1,1,1,1,1,0,1,0
+Fisker,hardware,0,0,1,1,1,0,0,0,0,0
+Zume Pizza,physical,1,1,1,0,1,1,0,0,0,0
+Ollie,ai,1,1,1,1,0,1,1,0,1,0
+ChatGPT Atlas,ai,1,1,0,1,0,1,1,0,1,0
+Rocket.new,ai,0,1,1,1,0,0,1,0,1,0
+Umax,ai,0,1,1,1,0,0,0,0,1,0

@@ -1,0 +1,554 @@
+{
+ "n": 71,
+ "n_win": 33,
+ "n_loss": 38,
+ "auc_sum": 0.9433811802232854,
+ "auc_loo": 0.9417862838915471,
+ "acc_loo": 0.8591549295774648,
+ "best_threshold": 7,
+ "best_threshold_acc": 0.8873239436619719,
+ "features": [
+  {
+   "key": "repeat",
+   "label": "Job repeats on its own",
+   "winners": 0.8181818181818182,
+   "losers": 0.4473684210526316
+  },
+  {
+   "key": "instant",
+   "label": "Value in the first minute",
+   "winners": 0.9090909090909091,
+   "losers": 0.6842105263157895
+  },
+  {
+   "key": "charges",
+   "label": "Charges users early",
+   "winners": 0.9090909090909091,
+   "losers": 0.6842105263157895
+  },
+  {
+   "key": "nosubsidy",
+   "label": "No subsidy (not selling below cost)",
+   "winners": 1.0,
+   "losers": 0.5526315789473685
+  },
+  {
+   "key": "notadjacent",
+   "label": "Not a feature a bigger app can add",
+   "winners": 0.7878787878787878,
+   "losers": 0.47368421052631576
+  },
+  {
+   "key": "lowtrust",
+   "label": "No trust bomb (fraud, minors, unverifiable)",
+   "winners": 0.8181818181818182,
+   "losers": 0.6578947368421053
+  },
+  {
+   "key": "stored",
+   "label": "Stores history or data people keep",
+   "winners": 0.7878787878787878,
+   "losers": 0.21052631578947367
+  },
+  {
+   "key": "organizer",
+   "label": "One person brings many (network)",
+   "winners": 0.36363636363636365,
+   "losers": 0.15789473684210525
+  },
+  {
+   "key": "nohardware",
+   "label": "No hardware or heavy capital",
+   "winners": 1.0,
+   "losers": 0.7105263157894737
+  }
+ ],
+ "misses": [
+  "Perplexity",
+  "ElevenLabs",
+  "Suno",
+  "Manus",
+  "Peloton",
+  "Jasper",
+  "Tea",
+  "Bench",
+  "Ollie",
+  "ChatGPT Atlas"
+ ],
+ "cases": [
+  {
+   "name": "Zoom",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Canva",
+   "score": 9,
+   "win": 1
+  },
+  {
+   "name": "Figma",
+   "score": 9,
+   "win": 1
+  },
+  {
+   "name": "Notion",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Stripe",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "TikTok",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Duolingo",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Nubank",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Wise",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Robinhood",
+   "score": 6,
+   "win": 1
+  },
+  {
+   "name": "Discord",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Strava",
+   "score": 9,
+   "win": 1
+  },
+  {
+   "name": "ChatGPT",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Cursor",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Claude Code",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Lovable",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Granola",
+   "score": 9,
+   "win": 1
+  },
+  {
+   "name": "Wispr Flow",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Gamma",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Cal AI",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Locket",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Perplexity",
+   "score": 6,
+   "win": 1
+  },
+  {
+   "name": "Midjourney",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "ElevenLabs",
+   "score": 5,
+   "win": 1
+  },
+  {
+   "name": "Harvey",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Abridge",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Sierra",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Fyxer",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Speak",
+   "score": 7,
+   "win": 1
+  },
+  {
+   "name": "Suno",
+   "score": 5,
+   "win": 1
+  },
+  {
+   "name": "Manus",
+   "score": 5,
+   "win": 1
+  },
+  {
+   "name": "Balltime",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "GameChanger",
+   "score": 8,
+   "win": 1
+  },
+  {
+   "name": "Quibi",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Clubhouse",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "MoviePass",
+   "score": 6,
+   "win": 0
+  },
+  {
+   "name": "Juicero",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Bird",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Fast",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "WeWork",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "FTX",
+   "score": 6,
+   "win": 0
+  },
+  {
+   "name": "Peloton",
+   "score": 7,
+   "win": 0
+  },
+  {
+   "name": "Humane",
+   "score": 2,
+   "win": 0
+  },
+  {
+   "name": "Rabbit",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Inflection Pi",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Character.AI",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Jasper",
+   "score": 6,
+   "win": 0
+  },
+  {
+   "name": "Tome",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Stability AI",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Builder.ai",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Artifact",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Sora app",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Tea",
+   "score": 6,
+   "win": 0
+  },
+  {
+   "name": "Friend pendant",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Huxe",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Yupp",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Cluely",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Neon",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Getir/Gorillas",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Blue Apron",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Google Stadia",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Byju's",
+   "score": 4,
+   "win": 0
+  },
+  {
+   "name": "Hopin",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Convoy",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Bench",
+   "score": 7,
+   "win": 0
+  },
+  {
+   "name": "Fisker",
+   "score": 3,
+   "win": 0
+  },
+  {
+   "name": "Zume Pizza",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Ollie",
+   "score": 7,
+   "win": 0
+  },
+  {
+   "name": "ChatGPT Atlas",
+   "score": 6,
+   "win": 0
+  },
+  {
+   "name": "Rocket.new",
+   "score": 5,
+   "win": 0
+  },
+  {
+   "name": "Umax",
+   "score": 4,
+   "win": 0
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Card scanner (collection value)",
+   "score": 7,
+   "prob": 0.6939803525197877
+  },
+  {
+   "name": "Driver Net (gig earnings, Mexico)",
+   "score": 9,
+   "prob": 0.9248565859143093
+  },
+  {
+   "name": "Get Paid (invoice nudges)",
+   "score": 7,
+   "prob": 0.6939803525197877
+  },
+  {
+   "name": "I'm OK (daily check-in)",
+   "score": 6,
+   "prob": 0.43464269239617015
+  },
+  {
+   "name": "Room Reset (tidy plan)",
+   "score": 5,
+   "prob": 0.30644308116407193
+  }
+ ],
+ "montecarlo": [
+  {
+   "name": "Typical new app (baseline)",
+   "base": 15,
+   "K": 0.1,
+   "conv": 0.06,
+   "price": 6.0,
+   "churn": 0.25,
+   "spike": 0.02,
+   "sure": 0.0,
+   "base_cal": 5.72711877822876,
+   "p1k": 0.0536,
+   "p10k": 0.0002,
+   "median": 106.89740985552655,
+   "p90": 636.2841615310416
+  },
+  {
+   "name": "Card scanner (collection value)",
+   "base": 40,
+   "K": 0.15,
+   "conv": 0.09,
+   "price": 6.0,
+   "churn": 0.15,
+   "spike": 0.05,
+   "sure": 0.0,
+   "base_cal": 15.27231674194336,
+   "p1k": 0.4133,
+   "p10k": 0.0251,
+   "median": 750.566480604112,
+   "p90": 4143.258897122669
+  },
+  {
+   "name": "Driver Net (gig earnings, Mexico)",
+   "base": 25,
+   "K": 0.3,
+   "conv": 0.05,
+   "price": 2.5,
+   "churn": 0.18,
+   "spike": 0.03,
+   "sure": 0.0,
+   "base_cal": 9.5451979637146,
+   "p1k": 0.0478,
+   "p10k": 0.0005,
+   "median": 88.34340953136046,
+   "p90": 597.8513265900186
+  },
+  {
+   "name": "Get Paid (invoice nudges)",
+   "base": 6,
+   "K": 0.05,
+   "conv": 0.12,
+   "price": 15.0,
+   "churn": 0.08,
+   "spike": 0.01,
+   "sure": 0.5,
+   "base_cal": 2.2908475112915037,
+   "p1k": 0.1837,
+   "p10k": 0.002,
+   "median": 368.9915075249217,
+   "p90": 1494.3687806605733
+  },
+  {
+   "name": "I'm OK (daily check-in)",
+   "base": 30,
+   "K": 0.25,
+   "conv": 0.05,
+   "price": 3.0,
+   "churn": 0.22,
+   "spike": 0.05,
+   "sure": 0.0,
+   "base_cal": 11.45423755645752,
+   "p1k": 0.0858,
+   "p10k": 0.001,
+   "median": 125.52824968776675,
+   "p90": 879.4570615762293
+  },
+  {
+   "name": "Room Reset (tidy plan)",
+   "base": 35,
+   "K": 0.12,
+   "conv": 0.04,
+   "price": 5.0,
+   "churn": 0.4,
+   "spike": 0.04,
+   "sure": 0.0,
+   "base_cal": 13.363277149200439,
+   "p1k": 0.0731,
+   "p10k": 0.001,
+   "median": 102.20658379086096,
+   "p90": 762.1968608075233
+  }
+ ]
+}
