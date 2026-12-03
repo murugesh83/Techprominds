@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Paid — early access</title>
+<meta name="description" content="Snap any invoice. Get friendly payment reminders sent from your own WhatsApp until the client pays. Join early access.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#f4f6f2; --card:#ffffff; --fg:#14201a; --muted:#4f5d55; --accent:#137a4b; --accent-ink:#ffffff; --line:#d9e0da; --bubble:#dcf8c6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:32px 18px 56px; }
+  .brand { font-weight:700; letter-spacing:.5px; color:var(--accent); font-size:14px; text-transform:uppercase; }
+  h1 { font-size:2.1rem; line-height:1.1; margin:12px 0 12px; }
+  .lead { color:var(--muted); font-size:1.08rem; margin:0 0 22px; }
+  .chat { background:#e9ede6; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:10px; margin-bottom:8px; }
+  .bubble { background:var(--bubble); border-radius:12px 12px 2px 12px; padding:10px 12px; max-width:88%; justify-self:end; color:#14201a; }
+  .bubble small { display:block; color:#4f5d55; font-size:.75rem; margin-top:4px; text-align:right; }
+  ul.points { padding-left:20px; margin:16px 0 24px; display:grid; gap:6px; }
+  form { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:grid; gap:14px; }
+  label { font-weight:600; display:grid; gap:6px; }
+  input[type=email], select { font:inherit; padding:12px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--fg); }
+  fieldset { border:0; padding:0; margin:0; display:grid; gap:6px; }
+  legend { font-weight:600; margin-bottom:6px; }
+  .opt { font-weight:400; display:flex; gap:8px; align-items:center; }
+  button { font:inherit; font-weight:700; padding:14px; border:0; border-radius:12px; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #2b6fd6; outline-offset:2px; }
+  .small { color:var(--muted); font-size:.85rem; }
+  .hp { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">Get Paid · early access</div>
+  <h1>Stop chasing late payments yourself.</h1>
+  <p class="lead">Snap a photo of any invoice. Get Paid sends friendly reminders from <b>your own WhatsApp</b> until the client pays, and tells you the moment they do. No new software for your clients.</p>
+
+  <div class="chat" aria-label="Example reminder">
+    <div class="bubble">Hi Sam, a quick reminder that invoice #1042 for $850 was due on the 12th. Here’s the payment link whenever you’re ready. Thanks so much!<small>Day 3 · approved by you</small></div>
+    <div class="bubble">Hi Sam, just checking this didn’t get lost. Happy to resend anything you need.<small>Day 10 · approved by you</small></div>
+  </div>
+  <p class="small">Example messages. Nothing is sent without your OK.</p>
+
+  <ul class="points">
+    <li><b>Works with any invoice</b>: PDF, Word, paper, any app.</li>
+    <li><b>Sounds like you</b>, polite and firm, in your language.</li>
+    <li><b>You approve every message</b> before it goes out.</li>
+  </ul>
+
+  <form name="get-paid-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/try/thanks/">
+    <input type="hidden" name="form-name" value="get-paid-waitlist">
+    <input type="hidden" name="source" id="source" value="direct">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <label for="email">Email for early access
+      <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@business.com">
+    </label>
+
+    <label for="biz">What kind of business?
+      <select id="biz" name="business_type" required>
+        <option value="">Choose one</option>
+        <option>Restaurant / catering</option><option>Trades / home services</option><option>Agency / freelancer</option>
+        <option>Retail / shop</option><option>Professional services</option><option>Other</option>
+      </select>
+    </label>
+
+    <label for="how">How do you send invoices today?
+      <select id="how" name="invoice_tool" required>
+        <option value="">Choose one</option>
+        <option>PDF or Word</option><option>Paper</option><option>QuickBooks</option><option>Square</option>
+        <option>Stripe</option><option>Other app</option>
+      </select>
+    </label>
+
+    <label for="late">How many invoices are paid late in a typical month?
+      <select id="late" name="late_per_month" required>
+        <option value="">Choose one</option>
+        <option>None</option><option>1–2</option><option>3–5</option><option>6 or more</option>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Would you pay $15 a month for this?</legend>
+      <label class="opt"><input type="radio" name="would_pay" value="yes" required> Yes</label>
+      <label class="opt"><input type="radio" name="would_pay" value="maybe"> Maybe, at a lower price</label>
+      <label class="opt"><input type="radio" name="would_pay" value="no"> No</label>
+    </fieldset>
+
+    <button type="submit">Get early access</button>
+    <p class="small">We’ll only email you about the launch. No spam, unsubscribe any time.</p>
+  </form>
+</main>
+<script>
+  try {
+    var s = new URLSearchParams(location.search).get("src");
+    if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) document.getElementById("source").value = s;
+  } catch (e) {}
+</script>
+</body>
+</html>

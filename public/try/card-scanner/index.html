@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Value Tracker — early access</title>
+<meta name="description" content="Snap a trading card, see what it really sells for, and track your whole collection's value. Join early access.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0f1320; --card:#171c2e; --fg:#f2f4f8; --muted:#a9b0c2; --accent:#ffcc33; --accent-ink:#1a1400; --line:#2a3150; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:32px 18px 56px; }
+  .brand { font-weight:700; letter-spacing:.5px; color:var(--accent); font-size:14px; text-transform:uppercase; }
+  h1 { font-size:2.1rem; line-height:1.1; margin:12px 0 12px; }
+  .lead { color:var(--muted); font-size:1.08rem; margin:0 0 22px; }
+  .demo { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:10px; margin-bottom:22px; }
+  .row { display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding:8px 0; }
+  .row:last-child { border-bottom:0; }
+  .big { font-size:1.6rem; font-weight:700; color:var(--accent); }
+  ul.points { padding-left:20px; margin:0 0 24px; display:grid; gap:6px; }
+  form { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:grid; gap:14px; }
+  label { font-weight:600; display:grid; gap:6px; }
+  input[type=email], select { font:inherit; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0f1320; color:var(--fg); }
+  fieldset { border:0; padding:0; margin:0; display:grid; gap:6px; }
+  legend { font-weight:600; margin-bottom:6px; }
+  .opt { font-weight:400; display:flex; gap:8px; align-items:center; }
+  button { font:inherit; font-weight:700; padding:14px; border:0; border-radius:12px; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #7aa7ff; outline-offset:2px; }
+  .small { color:var(--muted); font-size:.85rem; }
+  .hp { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">Card Value Tracker · early access</div>
+  <h1>Snap a card. See what it really sells for.</h1>
+  <p class="lead">Pokémon, sports, Magic, Yu-Gi-Oh. Point your phone at a card and get its recent sold price, not a guess. Then watch your whole collection’s value change every day.</p>
+
+  <div class="demo" aria-label="Example of the app">
+    <div class="row"><span>Charizard ex · Obsidian Flames</span><span class="big">$38.50</span></div>
+    <div class="row"><span>Based on</span><span>14 sales in the last 30 days</span></div>
+    <div class="row"><span>Your collection today</span><span class="big">$2,412</span></div>
+    <div class="row"><span>This month</span><span>▲ $186</span></div>
+  </div>
+  <p class="small">Example screen with sample numbers.</p>
+
+  <ul class="points">
+    <li><b>Real sold prices</b>, with how many sales the price is based on.</li>
+    <li><b>Your collection’s total value</b>, updated daily, plus price alerts.</li>
+    <li><b>No surprise charges.</b> Clear trial, clear price, cancel in two taps.</li>
+  </ul>
+
+  <form name="card-scanner-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/try/thanks/">
+    <input type="hidden" name="form-name" value="card-scanner-waitlist">
+    <input type="hidden" name="source" id="source" value="direct">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <label for="email">Email for early access
+      <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    </label>
+
+    <label for="collect">What do you collect?
+      <select id="collect" name="collect" required>
+        <option value="">Choose one</option>
+        <option>Pokémon</option><option>Sports cards</option><option>Magic: The Gathering</option>
+        <option>Yu-Gi-Oh</option><option>One Piece / other TCG</option><option>Other</option>
+      </select>
+    </label>
+
+    <label for="size">How many cards do you have?
+      <select id="size" name="collection_size" required>
+        <option value="">Choose one</option>
+        <option>Under 100</option><option>100–1,000</option><option>1,000–10,000</option><option>Over 10,000</option>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Would you pay $5.99 a month for this?</legend>
+      <label class="opt"><input type="radio" name="would_pay" value="yes" required> Yes</label>
+      <label class="opt"><input type="radio" name="would_pay" value="maybe"> Maybe, at a lower price</label>
+      <label class="opt"><input type="radio" name="would_pay" value="no"> No, only if free</label>
+    </fieldset>
+
+    <button type="submit">Get early access</button>
+    <p class="small">We’ll only email you about the launch. No spam, unsubscribe any time.</p>
+  </form>
+</main>
+<script>
+  // Record which video or post sent the visitor: link as /try/card-scanner/?src=tiktok-video3
+  try {
+    var s = new URLSearchParams(location.search).get("src");
+    if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) document.getElementById("source").value = s;
+  } catch (e) {}
+</script>
+</body>
+</html>
