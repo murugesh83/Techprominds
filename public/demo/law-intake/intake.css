@@ -1,0 +1,64 @@
+/* Techpro Intake Assistant widget. All selectors are prefixed .tpi- to avoid clashing with themes. */
+.tpi-root {
+  --tpi-accent: #1f4e8c;
+  --tpi-bg: #ffffff;
+  --tpi-fg: #17202b;
+  --tpi-muted: #5b6573;
+  --tpi-line: #e3e7ee;
+  --tpi-bot: #f1f4f8;
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 2147483000; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tpi-fg);
+}
+@media (prefers-color-scheme: dark) {
+  .tpi-root { --tpi-bg: #161b22; --tpi-fg: #e8edf3; --tpi-muted: #9aa5b4; --tpi-line: #2b333e; --tpi-bot: #212833; }
+}
+.tpi-root *, .tpi-root *::before, .tpi-root *::after { box-sizing: border-box; }
+.tpi-launcher {
+  display: block; margin-left: auto; border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer;
+  background: var(--tpi-accent); color: #fff; font: 600 15px/1 inherit; box-shadow: 0 6px 20px rgba(0,0,0,.22);
+}
+.tpi-launcher:focus-visible, .tpi-chip:focus-visible, .tpi-send:focus-visible, .tpi-close:focus-visible, .tpi-input:focus-visible, .tpi-book:focus-visible {
+  outline: 3px solid #7aa7ff; outline-offset: 2px;
+}
+.tpi-panel {
+  width: min(380px, calc(100vw - 32px)); height: min(600px, calc(100vh - 110px)); margin-bottom: 12px;
+  display: flex; flex-direction: column; background: var(--tpi-bg); border: 1px solid var(--tpi-line);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,.25);
+}
+.tpi-panel[hidden] { display: none; }
+.tpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px; background: var(--tpi-accent); color: #fff; }
+.tpi-title { font-weight: 700; }
+.tpi-sub { font-size: 12px; opacity: .9; }
+.tpi-close { background: transparent; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.tpi-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.tpi-msg { display: flex; }
+.tpi-user { justify-content: flex-end; }
+.tpi-bubble { max-width: 85%; padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tpi-bot .tpi-bubble { background: var(--tpi-bot); border-bottom-left-radius: 4px; }
+.tpi-user .tpi-bubble { background: var(--tpi-accent); color: #fff; border-bottom-right-radius: 4px; }
+.tpi-typing .tpi-bubble { display: flex; gap: 4px; padding: 12px; }
+.tpi-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--tpi-muted); animation: tpi-dot 1s infinite ease-in-out; }
+.tpi-typing span:nth-child(2) { animation-delay: .15s; } .tpi-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes tpi-dot { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tpi-typing span { animation: none; } }
+.tpi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tpi-chip {
+  border: 1px solid var(--tpi-accent); color: var(--tpi-accent); background: transparent; border-radius: 999px;
+  padding: 7px 12px; font: 500 14px/1.2 inherit; cursor: pointer; text-align: left;
+}
+@media (prefers-color-scheme: dark) { .tpi-chip { color: var(--tpi-fg); } }
+.tpi-chip:hover { background: var(--tpi-accent); color: #fff; }
+.tpi-book { display: inline-block; background: var(--tpi-accent); color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; }
+.tpi-form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--tpi-line); }
+.tpi-input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--tpi-line); border-radius: 10px; background: var(--tpi-bg); color: var(--tpi-fg); font: inherit; }
+.tpi-send { border: 0; border-radius: 10px; padding: 0 14px; background: var(--tpi-accent); color: #fff; font-weight: 600; cursor: pointer; }
+.tpi-foot { padding: 6px 12px 10px; font-size: 11px; color: var(--tpi-muted); text-align: center; }
+.tpi-summary { border: 1px solid var(--tpi-line); border-radius: 12px; padding: 10px 12px; width: 100%; background: var(--tpi-bg); }
+.tpi-summary-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; color: var(--tpi-accent); }
+@media (prefers-color-scheme: dark) { .tpi-summary-title { color: var(--tpi-fg); } }
+.tpi-summary dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 13px; }
+.tpi-summary dt { color: var(--tpi-muted); }
+.tpi-summary dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .tpi-panel { width: calc(100vw - 32px); height: calc(100vh - 100px); }
+}

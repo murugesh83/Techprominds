@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: AI intake assistant for law firms</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="intake.css">
+<style>
+  :root { --ink:#17202b; --muted:#566170; --bg:#f6f7f9; --card:#fff; --line:#e3e7ee; --brand:#1f4e8c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .demo-bar { background:#fff4d6; color:#5a4300; text-align:center; font-size:14px; padding:8px 16px; border-bottom:1px solid #f0dfa8; }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; flex-wrap:wrap; }
+  .logo { font-weight:800; font-size:20px; color:var(--brand); }
+  .nav nav { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:15px; }
+  .hero { padding:56px 0 40px; }
+  .hero h1 { font-size:clamp(28px,4vw,42px); line-height:1.15; margin:0 0 12px; max-width:20ch; }
+  .hero p { color:var(--muted); max-width:58ch; margin:0 0 20px; font-size:18px; }
+  .btn { display:inline-block; background:var(--brand); color:#fff; padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; padding:8px 0 48px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  footer { background:var(--card); border-top:1px solid var(--line); padding:24px 0 96px; color:var(--muted); font-size:14px; }
+  footer .cols { display:flex; gap:40px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+  <div class="demo-bar">Demo only: “Sample Immigration Law” is a fictional firm used to show the AI intake assistant.</div>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">Sample Immigration Law</div>
+      <nav aria-label="Main"><span>Family Immigration</span><span>Work Visas</span><span>Green Cards</span><span>Citizenship</span><span>Contact</span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Immigration help for families and businesses</h1>
+      <p>Family visas, work visas, green cards and citizenship. Tell us what you need and book a consultation online, any time of day.</p>
+      <a class="btn" href="#" onclick="document.querySelector('.tpi-launcher').click(); return false;">Start a free consultation request</a>
+    </section>
+    <section class="grid" aria-label="Services">
+      <div class="card"><h3>Family immigration</h3><p>Spouse, parent and child petitions, adjustment of status and consular processing.</p></div>
+      <div class="card"><h3>Work visas</h3><p>H-1B, L-1, O-1 and TN visas for employers and professionals.</p></div>
+      <div class="card"><h3>Green cards</h3><p>Employment- and family-based permanent residence.</p></div>
+      <div class="card"><h3>Citizenship</h3><p>Naturalization applications and interview preparation.</p></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap cols">
+      <div><strong>Sample Immigration Law</strong><br>123 Example Street, Suite 400<br>Anytown, USA</div>
+      <div><strong>Office hours</strong><br>Monday–Friday, 9 AM–6 PM</div>
+      <div><strong>Phone</strong><br>(555) 010-0199</div>
+    </div>
+  </footer>
+
+  <script>
+    window.TPIntakeConfig = {
+      mode: "demo",
+      autoOpen: true,
+      firmName: "Sample Immigration Law",
+      phone: "(555) 010-0199",
+      accent: "#1f4e8c",
+      officeHours: "Monday–Friday, 9 AM–6 PM",
+      practiceAreas: ["Family immigration", "Work visa", "Green card", "Citizenship", "Something else"],
+      faq: [
+        { keywords: ["hour", "open", "close", "weekend"], answer: "Our office is open Monday–Friday, 9 AM–6 PM. I’m here 24/7 to take your details and book a consultation." },
+        { keywords: ["cost", "price", "fee", "free", "charge", "how much"], answer: "The first 15 minutes of the consultation are free. The attorney will explain any fees for your case during the consultation." },
+        { keywords: ["language", "spanish", "hindi", "español", "speak"], answer: "Our team can arrange help in several languages. Let us know your preferred language when you book." },
+        { keywords: ["where", "address", "located", "location", "office"], answer: "We’re at 123 Example Street, Suite 400. Consultations can also be done by phone or video." },
+        { keywords: ["document", "bring", "paper"], answer: "Please bring any letters or notices you’ve received from immigration authorities. Don’t share ID numbers in this chat; the attorney will review documents securely." },
+        { keywords: ["h-1b", "h1b", "work visa", "l-1", "o-1"], answer: "Yes, we help employers and professionals with work visas, including H-1B, L-1 and O-1. An attorney can review your situation in a consultation." },
+        { keywords: ["how long", "time", "wait", "processing"], answer: "Timelines depend on the case type and current processing times. The attorney can give you a realistic picture during the consultation." }
+      ]
+    };
+  </script>
+  <script src="intake.js"></script>
+</body>
+</html>
