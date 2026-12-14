@@ -3,5 +3,5 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cp wordpress/techpro-intake/assets/intake.js wordpress/techpro-intake/assets/intake.css public/demo/law-intake/
-cp wordpress/techpro-intake/assets/intake.css public/demo/hvac/
-echo "Synced intake assets to public/demo/law-intake/ and public/demo/hvac/"
+cp wordpress/techpro-intake/assets/intake.css public/desk/desk.css
+echo "Synced intake assets to public/demo/law-intake/ and public/desk/"

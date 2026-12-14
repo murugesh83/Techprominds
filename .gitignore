@@ -30,3 +30,7 @@ dist-ssr
 # Local prospect lists for outreach (never commit)
 prospects*.csv
 to_send*.csv
+
+# Local front desk client answers (customer details, never commit)
+answers*.json
+client*.sql

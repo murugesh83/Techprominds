@@ -6,28 +6,41 @@
 (function () {
   "use strict";
 
-  var C = window.TPDeskConfig || {};
-  var cfg = {
-    company: C.company || "Our Heating & Cooling",
-    phone: C.phone || "",
-    city: C.city || "",
-    mode: C.mode === "live" ? "live" : "demo",
-    endpoint: C.endpoint || "",
-    accent: C.accent || "#c2410c",
-    services: Array.isArray(C.services) && C.services.length ? C.services
-      : ["No heat", "No cooling / AC", "Water heater", "Leak or plumbing", "Tune-up / maintenance", "New system quote", "Something else"],
-    faq: Array.isArray(C.faq) ? C.faq : [],
-    autoOpen: !!C.autoOpen
-  };
-  var callUs = cfg.phone ? " at " + cfg.phone : "";
+  // Live install: <script src="https://techpromindus.com/desk/desk.js" data-client="CLIENT_ID" async></script>
+  // Settings come from the server; jobs are posted back to it. Demo pages set window.TPDeskConfig instead.
+  var me = document.currentScript;
+  var clientId = me && me.getAttribute("data-client");
+  var cfg, callUs;
+
+  function setup(C) {
+    cfg = {
+      company: C.company || "Our Heating & Cooling",
+      phone: C.phone || "",
+      city: C.city || "",
+      mode: C.mode === "live" ? "live" : "demo",
+      endpoint: C.endpoint || "",
+      accent: C.accent || "#c2410c",
+      services: Array.isArray(C.services) && C.services.length ? C.services
+        : ["No heat", "No cooling / AC", "Water heater", "Leak or plumbing", "Tune-up / maintenance", "New system quote", "Something else"],
+      faq: Array.isArray(C.faq) ? C.faq : [],
+      autoOpen: !!C.autoOpen
+    };
+    callUs = cfg.phone ? " at " + cfg.phone : "";
+  }
 
   var GAS = /(gas smell|smell (of )?gas|smells like gas|gas leak|rotten egg)/i;
   var CO = /(carbon monoxide|\bco alarm|\bco detector|co2? alarm going)/i;
   var FLOOD = /(burst|flood|flooding|water everywhere|pipe (broke|burst)|ceiling leak)/i;
   var URGENT = /(no heat|freezing|elderly|baby|infant|newborn|medical|oxygen|no water|sewage|backing up|emergency|tonight|right now|asap)/i;
 
-  var job = { problem: "", urgency: "", details: "", address: "", name: "", phone: "", email: "", textConsent: false, slot: "", transcript: [] };
+  var job = { id: newId(), client: clientId || "", problem: "", urgency: "", details: "", address: "", name: "", phone: "", email: "", textConsent: false, slot: "", transcript: [] };
   var step = "start";
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+  }
   var el = {};
 
   // ---------- DOM helpers ----------
@@ -153,7 +166,8 @@
     step = "done";
     var finish = function (ok) {
       bot(ok
-        ? "You’re booked" + (job.slot ? ": " + job.slot : "") + ". The team has your details" + (job.textConsent ? ", and we’ll text you before the technician arrives" : "") + "."
+        ? "Thanks, " + (job.name || "you’re all set") + ". Your request" + (job.slot ? " for " + job.slot : "") + " is in, and " + cfg.company +
+          " will confirm the arrival window" + (job.textConsent ? " by text" : " by phone") + "."
         : "Sorry, I couldn’t send that automatically. Please call us" + callUs + " and mention this chat.",
         function () {
           if (cfg.mode === "demo") showSummary();
@@ -252,5 +266,22 @@
     el.panel.hidden = true; el.launcher.setAttribute("aria-expanded", "false"); el.launcher.textContent = "Book service"; el.launcher.focus();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+
+  if (clientId && /^[a-z0-9-]{3,40}$/.test(clientId)) {
+    var origin = new URL(me.src).origin;
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = origin + "/desk/desk.css";
+    document.head.appendChild(css);
+    fetch(origin + "/api/desk/config?c=" + encodeURIComponent(clientId))
+      .then(function (r) { if (!r.ok) throw new Error("config " + r.status); return r.json(); })
+      .then(function (C) {
+        C.mode = "live";
+        C.endpoint = origin + "/api/desk/job?c=" + encodeURIComponent(clientId);
+        setup(C); ready(build);
+      })
+      .catch(function () { /* stay hidden rather than show a broken widget */ });
+  } else {
+    setup(window.TPDeskConfig || {}); ready(build);
+  }
 })();

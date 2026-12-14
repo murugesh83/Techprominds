@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front desk setup check</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body { margin:0; padding:24px 16px 120px; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#1c1917; background:#fafaf9; }
+  main { max-width:640px; margin:0 auto; }
+  code { background:#f1f5f9; padding:2px 6px; border-radius:6px; overflow-wrap:anywhere; }
+  .warn { background:#fff4d6; border:1px solid #f0dfa8; padding:10px 14px; border-radius:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Front desk setup check</h1>
+  <p class="warn">This is a live test. A finished chat sends a real email to the company’s job inbox.</p>
+  <p id="status">Loading…</p>
+</main>
+<script>
+  (function () {
+    var id = new URLSearchParams(location.search).get("c") || "";
+    var status = document.getElementById("status");
+    if (!/^[a-z0-9-]{3,40}$/.test(id)) { status.textContent = "Add ?c=CLIENT_ID to the address."; return; }
+    status.textContent = "Client: " + id + ". The chat opens in the corner once its settings load. If nothing appears, the client ID is wrong or inactive.";
+    var s = document.createElement("script");
+    s.src = "/desk/desk.js"; s.async = true; s.setAttribute("data-client", id);
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

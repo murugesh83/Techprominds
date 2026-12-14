@@ -1,6 +1,7 @@
-import nodemailer from 'nodemailer';
-import { connect } from 'node:tls';
 import { confirmationMessage } from '../server/demo-confirmation.mjs';
+import { makeTransport, sendChecked, errorCode } from './mail.mjs';
+import { handleDesk, deliverDeskJobs } from './desk.mjs';
+import { digest, limited } from './util.mjs';
 
 const SUPPORT = 'support@techpromindus.com';
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -17,41 +18,13 @@ export function validateInquiry(data) {
   result.email = result.email.toLowerCase();
   return result;
 }
-async function digest(value) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-async function limited(env, key, maximum, seconds) {
-  const now = Math.floor(Date.now() / 1000);
-  const row = await env.DB.prepare(`INSERT INTO rate_limits(key,count,expires_at) VALUES(?,1,?)
-    ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires_at <= ? THEN 1 ELSE count+1 END,
-    expires_at=CASE WHEN expires_at <= ? THEN excluded.expires_at ELSE expires_at END RETURNING count`)
-    .bind(key, now + seconds, now, now).first();
-  return row.count > maximum;
-}
 export async function deliver(env, row) {
   const now = Math.floor(Date.now() / 1000);
   const claimed = await env.DB.prepare('UPDATE inquiries SET lease_until=?, attempts=attempts+1 WHERE id=? AND lease_until < ? AND attempts < 5 RETURNING *')
     .bind(now + 120, row.id, now).first();
   if (!claimed) return;
-  const transport = nodemailer.createTransport({
-    host: env.DEMO_SMTP_HOST, port: 465, secure: true,
-    // Connect by hostname: Workers cannot reliably dial Nodemailer's resolved IP.
-    // TLS still verifies Zoho's certificate using its hostname.
-    getSocket(options, callback) {
-      const socket = connect({ host: env.DEMO_SMTP_HOST, port: 465, servername: env.DEMO_SMTP_HOST });
-      const timer = setTimeout(() => socket.destroy(new Error('SMTP connection timed out')), 10000);
-      const fail = error => { clearTimeout(timer); callback(error); };
-      socket.once('error', fail);
-      socket.once('secureConnect', () => { clearTimeout(timer); socket.removeListener('error', fail); callback(null, { connection: socket, secured: true }); });
-    },
-    auth: { user: env.DEMO_SMTP_USER, pass: env.DEMO_SMTP_PASSWORD },
-    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
-  });
-  const send = async message => {
-    const result = await transport.sendMail(message);
-    if (!result.accepted?.length || result.rejected?.length) throw new Error('Mail rejected');
-  };
+  const transport = makeTransport(env);
+  const send = message => sendChecked(transport, message);
   try {
     if (!claimed.support_sent) {
       await send({ from: { name: 'Techpro Minds', address: SUPPORT }, to: SUPPORT,
@@ -65,7 +38,7 @@ export async function deliver(env, row) {
       await env.DB.prepare('UPDATE inquiries SET confirmation_sent=1 WHERE id=?').bind(claimed.id).run();
     }
   } catch (error) {
-    const code = /^[A-Z_0-9]+$/.test(error?.code || '') ? error.code : 'UNKNOWN';
+    const code = errorCode(error);
     console.error('Demo email delivery incomplete; stored request will be retried.', { code, responseCode: Number(error?.responseCode) || 0 });
   } finally {
     transport.close();
@@ -75,6 +48,7 @@ export async function deliver(env, row) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/desk/')) return handleDesk(request, env, ctx, url);
     if (url.pathname !== '/api/demo') return json({ error: 'Not found' }, 404);
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     if (request.headers.get('Origin') !== url.origin) return json({ error: 'Invalid origin' }, 403);
@@ -101,6 +75,7 @@ export default {
   },
   async scheduled(event, env, ctx) {
     if (!env.DEMO_SMTP_PASSWORD) return;
+    await deliverDeskJobs(env);
     const { results } = await env.DB.prepare('SELECT id FROM inquiries WHERE (support_sent=0 OR confirmation_sent=0) AND attempts<5 AND lease_until < ? ORDER BY created_at LIMIT 10')
       .bind(Math.floor(Date.now()/1000)).all();
     for (const row of results) await deliver(env, row);

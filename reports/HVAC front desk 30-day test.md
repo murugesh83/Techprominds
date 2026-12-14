@@ -9,7 +9,9 @@
 | File | What it does |
 |---|---|
 | `public/demo/hvac/index.html` | Mock-up of a home-service company site with the chat open. The company name, city and phone come from the link, so each prospect sees their own name. Marked "demo, not your real website", hidden from Google, and nothing typed is sent anywhere. |
-| `public/demo/hvac/desk.js` | The chat assistant: asks the problem, urgency, details, address, name, phone, text consent and email, then books an arrival window. Flags gas smell, CO alarms, floods and no-heat as urgent and gives only "get safe, call 911 or the gas company" steps. Never gives repair advice. |
+| `public/desk/desk.js` | The chat assistant: asks the problem, urgency, details, address, name, phone, text consent and email, then books an arrival window. Flags gas smell, CO alarms, floods and no-heat as urgent and gives only "get safe, call 911 or the gas company" steps. Never gives repair advice. |
+| `public/desk/` + `cloudflare/desk.mjs` | Live version for paying companies: one line on their site, settings and job emails handled by our server. |
+| `scripts/desk_client.mjs` | Turns a new company's setup answers into the database entry and the line they paste on their site. |
 | `scripts/hvac_outreach.py` | Run on your Mac. Reads your prospect CSV and writes a CSV with each prospect's demo link and three filled-in emails, ready to import into the sending tool. Skips bad emails, duplicates and rows you mark `skip`. |
 
 Try it: `https://techpromindus.com/demo/hvac/#n=Keystone%20Comfort%20Heating&c=Allentown&s=PA&p=6105550123` (works once the site is deployed with this branch).
@@ -92,10 +94,28 @@ Rules:
 
 ## When someone says yes
 
-1. Send a short form (Google Forms or Tally): company name, phone, service ZIP codes, office hours, services, emergency policy, diagnostic fee wording, brands, the email that should receive jobs, and who edits their website (WordPress, Wix, Squarespace, or a web person).
-2. Set up their assistant and send one line of code to paste, or the WordPress plugin.
-3. Before the first install: the live version needs a small server endpoint that emails each job to the company. I can build it in this repo when the first yes comes in.
-4. Day 25 of the trial: send a Stripe Payment Link for $197/month. You create the link in your Stripe account.
+The live version is built: the chat loads the company's settings from our server, and each finished chat is saved and emailed to the company's job inbox (retried every 10 minutes if email fails). Homeowner details are deleted after 30 days.
+
+1. Send a short form (Google Forms or Tally): company name, phone, service ZIP codes, office hours, services, emergency policy, diagnostic fee wording, brands, the email that should receive jobs, their website address, and who edits it (WordPress, Wix, Squarespace, or a web person).
+2. Save the answers as `answers.json` on your Mac (example in `scripts/desk_client.mjs`), then:
+
+```bash
+node scripts/desk_client.mjs answers.json > client.sql
+```
+
+```bash
+npx wrangler d1 execute techpro-minds-inquiries --remote --file client.sql
+```
+
+3. Open `https://techpromindus.com/desk/test.html?c=THEIR-ID`, finish one chat, and check that the job email arrives.
+4. Email them the one line the script prints, to paste before `</body>` on their site (or into their site builder's "custom code" box).
+5. Day 25 of the trial: send a Stripe Payment Link for $197/month.
+
+One-time setup before the first client (run once when deploying this branch):
+
+```bash
+npx wrangler d1 migrations apply techpro-minds-inquiries --remote
+```
 
 ## Pass or fail
 
