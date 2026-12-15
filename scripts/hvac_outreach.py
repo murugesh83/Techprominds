@@ -81,6 +81,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--base", default=DEFAULT_BASE)
     ap.add_argument("--sender", default=SENDER)
+    ap.add_argument("--address", help="your postal address for the footer (required by CAN-SPAM)")
     a = ap.parse_args()
 
     with open(a.prospects, newline="", encoding="utf-8-sig") as f:
@@ -91,6 +92,8 @@ def main():
 
     seen, out, skipped = set(), [], []
     footer = FOOTER.format(sender=a.sender)
+    if a.address:
+        footer = footer.replace("[YOUR MAILING ADDRESS]", " ".join(a.address.split())[:200])
     for i, r in enumerate(rows, start=2):
         email = clean(r.get("email"), 200).lower()
         company = clean(r.get("company"), 60)

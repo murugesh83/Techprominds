@@ -73,6 +73,14 @@ SMTP_USER=you@techpromindus.com python3 scripts/send_outreach.py ~/Desktop/to_se
 
 It prints `ANSWER:` for each company that replied. Answer those by hand, using the reply rules below.
 
+**Fully automatic (recommended):** one command on your Mac does all of the above and then sends by itself every weekday at 9:37 AM. Your app password goes into the Mac Keychain, and you get a notification when a company replies.
+
+```bash
+bash scripts/start_outreach.sh PA NJ OH
+```
+
+Check progress with `bash scripts/setup_mac_autosend.sh --status`; stop with `bash scripts/setup_mac_autosend.sh --stop`.
+
 Risks of the free version:
 - You send from your main domain. Spam complaints could push all techpromindus.com email, including customer confirmations, into spam. Keep to 20 a day, plain text, well-targeted companies, and remove opt-outs at once.
 - It's slower. Judge after ~300 companies (2 months): 3+ positive replies means keep going; 0–1 means stop.

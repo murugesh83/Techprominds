@@ -31,6 +31,7 @@ import os
 import random
 import re
 import smtplib
+import subprocess
 import sys
 import time
 from email.message import EmailMessage
@@ -39,6 +40,26 @@ from email import message_from_bytes
 FOLLOW_UP_DAYS = {2: 3, 3: 4}  # step 2 goes 3 days after step 1; step 3 goes 4 days after step 2
 OPT_OUT = re.compile(r"\b(unsubscribe|stop|remove me|take me off|not interested|no thanks|don'?t email|do not email)\b", re.I)
 STATE_FIELDS = ["email", "company", "step", "last_sent", "first_message_id", "status", "note"]
+
+
+KEYCHAIN_SERVICE = "techpro-outreach"
+
+
+def keychain_password(account):
+    """On a Mac, read the app password saved by scripts/setup_mac_autosend.sh (never stored in a file)."""
+    if sys.platform != "darwin":
+        return ""
+    r = subprocess.run(["security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-a", account, "-w"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def notify(text):
+    """Show a Mac notification (used when someone replies)."""
+    if sys.platform == "darwin":
+        safe = text.replace("\\", "").replace('"', "'")[:200]
+        subprocess.run(["osascript", "-e", f'display notification "{safe}" with title "Techpro outreach" sound name "Glass"'],
+                       capture_output=True)
 
 
 def now():
@@ -138,6 +159,7 @@ def main():
     ap.add_argument("--state", help="progress file (default: outreach_state.csv next to to_send)")
     ap.add_argument("--cap", type=int, default=20, help="most emails per run (default 20)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check", action="store_true", help="only test the mailbox login (SMTP and IMAP), send nothing")
     ap.add_argument("--weekend", action="store_true", help="allow sending on Saturday/Sunday")
     ap.add_argument("--min-gap", type=int, default=60, help="seconds between emails (randomized up to 2x)")
     a = ap.parse_args()
@@ -147,12 +169,23 @@ def main():
         prospects = [r for r in csv.DictReader(f) if r.get("email") and r.get("email_1")]
     state = load_state(state_path)
     today = now().date()
-    if today.weekday() >= 5 and not a.weekend and not a.dry_run:
+    if today.weekday() >= 5 and not a.weekend and not a.dry_run and not a.check:
         sys.exit("It's the weekend; business owners read Monday. Run again on a weekday (or pass --weekend).")
 
     sender = os.environ.get("SMTP_USER") or input("Mailbox to send from: ").strip()
     from_name = os.environ.get("FROM_NAME", "Murugesh, Techpro Minds")
-    password = None if a.dry_run else (os.environ.get("SMTP_PASS") or getpass.getpass(f"App password for {sender}: "))
+    password = None if a.dry_run else (os.environ.get("SMTP_PASS") or keychain_password(sender)
+                                       or getpass.getpass(f"App password for {sender}: "))
+
+    if a.check:
+        smtp = smtplib.SMTP_SSL(os.environ.get("SMTP_HOST", "smtp.zoho.com"), 465, timeout=30)
+        smtp.login(sender, password)
+        smtp.quit()
+        imap = imaplib.IMAP4_SSL(os.environ.get("IMAP_HOST", "imap.zoho.com"))
+        imap.login(sender, password)
+        imap.logout()
+        print(f"Mailbox login works for {sender} (sending and reading).")
+        return
 
     if not a.dry_run and state:
         imap = imaplib.IMAP4_SSL(os.environ.get("IMAP_HOST", "imap.zoho.com"))
@@ -162,6 +195,8 @@ def main():
         imap.logout()
         save_state(state_path, state)
         print("Inbox: {replied} new replies, {optout} opt-outs, {bounced} bounces".format(**counts))
+        if counts["replied"]:
+            notify(f"{counts['replied']} compan{'y' if counts['replied'] == 1 else 'ies'} replied. Check your inbox and answer today.")
         for s in state.values():
             if s["status"] == "replied" and s["note"].startswith("replied"):
                 print(f"  ANSWER: {s['company']} <{s['email']}>")
