@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: 24/7 booking assistant</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../desk/desk.css">
+<style>
+  :root { --ink:#1c1917; --muted:#57534e; --bg:#fafaf9; --card:#fff; --line:#e7e5e4; --brand:#c2410c; --brand-ink:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .demo-bar { background:#fff4d6; color:#5a4300; font-size:14px; padding:8px 16px; border-bottom:1px solid #f0dfa8; text-align:center; }
+  .demo-bar strong { font-weight:700; }
+  .demo-bar .try { display:block; margin-top:2px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; flex-wrap:wrap; }
+  .logo { font-weight:800; font-size:20px; color:var(--brand); overflow-wrap:anywhere; }
+  .call { font-weight:700; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .hero { padding:48px 0 32px; }
+  .hero h1 { font-size:clamp(28px,4.5vw,44px); line-height:1.12; margin:0 0 12px; max-width:22ch; overflow-wrap:anywhere; }
+  .hero p { color:var(--muted); max-width:58ch; margin:0 0 20px; font-size:18px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; background:var(--brand); color:var(--brand-ink); padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:600; border:0; font-size:16px; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .badges { display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:14px; margin-top:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; padding:8px 0 48px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  footer { background:var(--card); border-top:1px solid var(--line); padding:24px 0 110px; color:var(--muted); font-size:14px; }
+  footer .cols { display:flex; gap:40px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    <span id="for-you"><strong>Demo prepared for <span data-f="company">your company</span> by Techpro Minds.</strong>
+    This is not <span data-f="company">your company</span>’s real website.</span>
+    <span id="generic" hidden><strong>Demo by Techpro Minds:</strong> “Sample Heating &amp; Cooling” is a fictional company.</span>
+    Nothing you type here is sent anywhere.
+    <span class="try">Try it as a customer: “no heat, it’s 9 PM, I have a baby at home.”</span>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="logo" data-f="company">Sample Heating &amp; Cooling</div>
+      <a class="call" data-f="phone-link" href="#">Call <span data-f="phone">(555) 010-0144</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Heating, cooling and plumbing in <span data-f="place">your area</span></h1>
+      <p>Furnace and AC repair, water heaters and leaks. Book online any time, day or night, and we’ll confirm your arrival window.</p>
+      <div class="btns">
+        <button class="btn" type="button" id="book">Book service online</button>
+        <a class="btn ghost" data-f="phone-link" href="#">Call <span data-f="phone">(555) 010-0144</span></a>
+      </div>
+      <div class="badges"><span>Licensed &amp; insured</span><span>Upfront pricing</span><span>Emergency service</span></div>
+    </section>
+    <section class="grid" aria-label="Services">
+      <div class="card"><h3>Heating repair</h3><p>Furnaces, boilers and heat pumps. Same-day service when we can.</p></div>
+      <div class="card"><h3>AC repair</h3><p>Central air and ductless systems, diagnosed and fixed.</p></div>
+      <div class="card"><h3>Water heaters</h3><p>Tank and tankless repair and replacement.</p></div>
+      <div class="card"><h3>Plumbing</h3><p>Leaks, drains and fixtures.</p></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap cols">
+      <div><strong data-f="company">Sample Heating &amp; Cooling</strong><br>Serving <span data-f="place">your area</span></div>
+      <div><strong>Office hours</strong><br>Monday–Friday, 8 AM–5 PM<br>Online booking 24/7</div>
+      <div><strong>Phone</strong><br><span data-f="phone">(555) 010-0144</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Personalize from the URL hash, e.g. #n=Smith%20Heating&c=Allentown&s=PA&p=6105550123
+    // The hash never reaches a server, so prospect details are not logged or stored anywhere.
+    (function () {
+      var q = new URLSearchParams(location.hash.slice(1));
+      function clean(v, max) { return (v || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max); }
+      var company = clean(q.get("n"), 60) || "Sample Heating & Cooling";
+      var city = clean(q.get("c"), 40);
+      var st = clean(q.get("s"), 2).toUpperCase();
+      var digits = (q.get("p") || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+      var phone = digits.length === 10 ? "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6) : "(555) 010-0144";
+      var place = city ? city + (st ? ", " + st : "") : "your area";
+      var personal = !!q.get("n");
+
+      function fill(name, text) {
+        document.querySelectorAll('[data-f="' + name + '"]').forEach(function (n) { n.textContent = text; });
+      }
+      fill("company", company);
+      fill("phone", phone);
+      fill("place", place);
+      if (!personal) { document.getElementById("for-you").hidden = true; document.getElementById("generic").hidden = false; }
+      document.querySelectorAll('[data-f="phone-link"]').forEach(function (a) {
+        a.addEventListener("click", function (e) { e.preventDefault(); alert("Demo only — this would call " + phone + "."); });
+      });
+      document.title = "Demo for " + company + ": 24/7 booking assistant";
+
+      window.TPDeskConfig = {
+        mode: "demo",
+        autoOpen: true,
+        company: company,
+        phone: phone,
+        city: city,
+        accent: "#c2410c",
+        faq: [
+          { keywords: ["hour", "open", "close", "weekend", "sunday", "saturday"], answer: "The office is open Monday–Friday, 8 AM–5 PM. I take bookings 24/7, and emergency jobs are flagged for the on-call technician." },
+          { keywords: ["area", "serve", "come to", "zip", "town", "far"], answer: "We serve " + place + " and nearby towns. Share your ZIP code and the team will confirm." },
+          { keywords: ["cost", "price", "fee", "charge", "how much", "diagnostic", "estimate", "quote"], answer: "The technician gives you an upfront price before any work starts. Ask the office about the diagnostic fee when they confirm your visit." },
+          { keywords: ["brand", "carrier", "trane", "lennox", "goodman", "rheem", "york", "bryant"], answer: "We service all major brands. If you know the make and model, mention it so the technician comes prepared." },
+          { keywords: ["financ", "payment", "pay", "credit", "card"], answer: "We take major cards. Financing may be available on new systems — the team can go over options with you." },
+          { keywords: ["warranty", "guarantee"], answer: "Repairs and installs come with a warranty. The technician will explain the terms for your job." },
+          { keywords: ["reschedule", "cancel", "change"], answer: "No problem — reply to your confirmation text or call " + phone + " and the office will move it." }
+        ]
+      };
+      document.getElementById("book").addEventListener("click", function () {
+        var l = document.querySelector(".tpi-launcher"), p = document.getElementById("tpi-panel");
+        if (l && p && p.hidden) l.click();
+      });
+    })();
+  </script>
+  <script src="../../desk/desk.js"></script>
+</body>
+</html>
