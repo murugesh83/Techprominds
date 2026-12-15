@@ -36,3 +36,5 @@ answers*.json
 client*.sql
 outreach_state*.csv
 sites*.txt
+__pycache__/
+*.pyc
