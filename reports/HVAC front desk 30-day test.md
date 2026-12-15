@@ -12,6 +12,8 @@
 | `public/desk/desk.js` | The chat assistant: asks the problem, urgency, details, address, name, phone, text consent and email, then books an arrival window. Flags gas smell, CO alarms, floods and no-heat as urgent and gives only "get safe, call 911 or the gas company" steps. Never gives repair advice. |
 | `public/desk/` + `cloudflare/desk.mjs` | Live version for paying companies: one line on their site, settings and job emails handled by our server. |
 | `scripts/desk_client.mjs` | Turns a new company's setup answers into the database entry and the line they paste on their site. |
+| `scripts/find_prospects.py` | Free list of companies from OpenStreetMap or your own list of websites; finds their email and skips ones that already have chat. |
+| `scripts/send_outreach.py` | Free sender: 20 emails a day from your mailbox, threaded follow-ups, stops on reply, honors opt-outs. |
 | `scripts/hvac_outreach.py` | Run on your Mac. Reads your prospect CSV and writes a CSV with each prospect's demo link and three filled-in emails, ready to import into the sending tool. Skips bad emails, duplicates and rows you mark `skip`. |
 
 Live demo (GitHub Pages, published from the `gh-pages` branch): `https://murugesh83.github.io/Techprominds/demo/hvac/#n=Keystone%20Comfort%20Heating&c=Allentown&s=PA&p=6105550123`
@@ -36,6 +38,45 @@ Keep prospect files on your Mac. Never commit them.
 | Prospect list (Google Maps scraper such as Outscraper, ~1,000 rows) | ~$10–30 |
 | Postal address for the email footer (PO box or virtual mailbox), required by CAN-SPAM | ~$10–15 |
 | **Total** | **~$180–230** |
+
+## $0 version (slower)
+
+Uses only what you already have: the free demo on GitHub Pages, your existing techpromindus.com mailbox, free public company data, and three scripts on your Mac.
+
+| Paid version | $0 version |
+|---|---|
+| 3 new domains, 6 inboxes | Your existing mailbox (the website already sends through Zoho, so SMTP and IMAP should be on; Zoho's free plan doesn't include them) |
+| Sending tool | `scripts/send_outreach.py`: sends 20 a day, follow-ups on day 3 and 7 in the same thread, stops when someone replies, keeps opt-outs and bounces off the list |
+| Paid list of companies | `scripts/find_prospects.py`: free OpenStreetMap data plus each company's own website; or paste websites you copy from Google Maps |
+| PO box | A postal address you already have (CAN-SPAM requires a real one in every email) |
+| ~800 companies in 30 days | ~150 companies a month (20 emails a day, 3 per company) |
+
+Run on your Mac, in the Techprominds folder:
+
+```bash
+python3 scripts/find_prospects.py PA NJ OH --out ~/Desktop/prospects.csv
+```
+
+```bash
+python3 scripts/hvac_outreach.py ~/Desktop/prospects.csv ~/Desktop/to_send.csv --sender "Murugesh"
+```
+
+```bash
+python3 scripts/send_outreach.py ~/Desktop/to_send.csv --dry-run
+```
+
+Then every weekday (it asks for a Zoho app password, which it never saves):
+
+```bash
+SMTP_USER=you@techpromindus.com python3 scripts/send_outreach.py ~/Desktop/to_send.csv
+```
+
+It prints `ANSWER:` for each company that replied. Answer those by hand, using the reply rules below.
+
+Risks of the free version:
+- You send from your main domain. Spam complaints could push all techpromindus.com email, including customer confirmations, into spam. Keep to 20 a day, plain text, well-targeted companies, and remove opt-outs at once.
+- It's slower. Judge after ~300 companies (2 months): 3+ positive replies means keep going; 0–1 means stop.
+- The OpenStreetMap search couldn't be tested live from the cloud session (the connection kept dropping), and small trades are patchily mapped. If it finds too few companies, copy websites from Google Maps into `sites.txt` and run `find_prospects.py --sites sites.txt`.
 
 ## Steps
 
