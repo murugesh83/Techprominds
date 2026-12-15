@@ -14,7 +14,9 @@
 | `scripts/desk_client.mjs` | Turns a new company's setup answers into the database entry and the line they paste on their site. |
 | `scripts/hvac_outreach.py` | Run on your Mac. Reads your prospect CSV and writes a CSV with each prospect's demo link and three filled-in emails, ready to import into the sending tool. Skips bad emails, duplicates and rows you mark `skip`. |
 
-Try it: `https://techpromindus.com/demo/hvac/#n=Keystone%20Comfort%20Heating&c=Allentown&s=PA&p=6105550123` (works once the site is deployed with this branch).
+Live demo (GitHub Pages, published from the `gh-pages` branch): `https://murugesh83.github.io/Techprominds/demo/hvac/#n=Keystone%20Comfort%20Heating&c=Allentown&s=PA&p=6105550123`
+
+The outreach script uses this address by default. To update it after changing the demo, copy `public/demo/hvac/index.html` and `public/desk/desk.js` + `desk.css` onto the `gh-pages` branch (same folders) and push. The live version for paying companies (job emails) still runs on the main site's server.
 
 Make the links:
 
@@ -39,9 +41,9 @@ Keep prospect files on your Mac. Never commit them.
 
 | When | Do |
 |---|---|
-| Day 1 | Buy 3 sending domains. Set up 2 inboxes each. Add SPF, DKIM and DMARC. Point each domain to techpromindus.com. |
+| Day 1 | Buy 3 sending domains. Set up 2 inboxes each. Add SPF, DKIM and DMARC. |
 | Day 1 | Connect the 6 inboxes to the sending tool and turn on warm-up. |
-| Day 1–3 | Deploy this branch so `/demo/hvac/` is live. Open one demo link on your phone to check it. |
+| Day 1 | Open one demo link on your phone to check it (already live on GitHub Pages). |
 | Day 2–10 | Build the list: HVAC and plumbing companies in PA, NJ, OH, NY, MD. Keep companies with a website, 10–300 Google reviews (about 1–10 staff), and a findable email. Open each site; mark `skip` if it already has a chat box or AI assistant. Target 800 prospects. |
 | Day 14–21 | Warm-up done. Run the script, import `to_send.csv`, set the 3-email sequence (day 0, day 3, day 7). |
 | Next 30 days | Send at most 25 emails per inbox per day (150/day). About 800 prospects and 2,000 emails in total. Plain text, no images, no open tracking. |

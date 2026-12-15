@@ -4,7 +4,7 @@
 Run on your own Mac. Prospect lists stay on your computer: never commit them.
 
     python3 scripts/hvac_outreach.py prospects.csv out.csv
-    python3 scripts/hvac_outreach.py prospects.csv out.csv --base https://techpromindus.com/demo/hvac/
+    python3 scripts/hvac_outreach.py prospects.csv out.csv --base https://techpromindus.com/demo/hvac/   (once the main site serves it)
 
 Input CSV columns (header row required; extra columns are kept and ignored):
     company, first_name, email, city, state, phone, website
@@ -21,7 +21,7 @@ import re
 import sys
 from urllib.parse import quote
 
-DEFAULT_BASE = "https://techpromindus.com/demo/hvac/"
+DEFAULT_BASE = "https://murugesh83.github.io/Techprominds/demo/hvac/"
 SENDER = "Murugesh"  # change to the name on your sending inboxes
 FOOTER = (
     "\n\n--\n{sender}, Techpro Minds\n"
